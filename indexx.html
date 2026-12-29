@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MeetLect - Consultation Appointment System</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    background: #080808;
+    color: white;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 25px;
+    padding: 12px 18px;
+    font-weight: bold;
+}
+
+.primary {
+    background: #00d9ef;
+    color: black;
+}
+
+.secondary {
+    background: #263e60;
+    color: white;
+}
+
+.danger {
+    background: #ffe1e1;
+    color: #a00000;
+}
+
+.success {
+    background: #d9f7e6;
+    color: #08783c;
+}
+
+.outline {
+    background: transparent;
+    border: 2px solid #00d9ef;
+    color: white;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 7px 0 14px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* LOGIN PAGE */
+
+.login {
+    max-width: 500px;
+    margin: 45px auto;
+    padding: 15px;
+    text-align: center;
+}
+
+.logo {
+    font-size: 38px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.logo span {
+    border-bottom: 4px solid #00d9ef;
+}
+
+.subtitle {
+    color: #aaa;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.login-title {
+    background: #00d9ef;
+    color: black;
+    padding: 16px;
+    font-weight: bold;
+    border-radius: 10px 10px 0 0;
+}
+
+.login-box {
+    background: #141414;
+    border: 1px solid #303030;
+    border-radius: 0 0 20px 20px;
+    padding: 25px;
+    text-align: left;
+}
+
+.login-box input {
+    background: black;
+    color: white;
+    border: 1px solid #333;
+    padding: 15px;
+}
+
+.roles {
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 15px;
+}
+
+.roles label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.roles input {
+    width: auto;
+    accent-color: #00d9ef;
+}
+
+.login-box button {
+    width: 100%;
+    margin-top: 10px;
+    padding: 15px;
+}
+
+.hint {
+    color: #aaa;
+    font-size: 12px;
+}
+
+.demo {
+    color: #aaa;
+    font-size: 12px;
+    margin-top: 20px;
+    line-height: 1.8;
+}
+
+/* MAIN SYSTEM */
+
+#system {
+    background: #f3f5f9;
+    color: #263247;
+    min-height: 100vh;
+}
+
+header {
+    background: #243b63;
+    color: white;
+    padding: 17px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+header h2 {
+    margin: 0;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+nav button {
+    background: white;
+    color: #263247;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+nav button.active {
+    background: #243b63;
+    color: white;
+}
+
+.panel {
+    background: white;
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 7px #00000010;
+}
+
+.panel h2 {
+    margin-top: 0;
+}
+
+.card {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 16px;
+    margin: 12px 0;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.badge {
+    display: inline-block;
+    background: #e9eff8;
+    color: #263e60;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.Pending {
+    background: #fff0c9;
+}
+
+.Approved {
+    background: #d9f7e6;
+}
+
+.Rejected {
+    background: #ffe1e1;
+}
+
+.Alternative {
+    background: #eee3ff;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+    font-size: 13px;
+}
+
+th {
+    background: #f1f4f8;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+.empty {
+    padding: 20px;
+    text-align: center;
+    background: #f5f6f8;
+    border-radius: 8px;
+    color: #777;
+}
+
+@media(max-width:600px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .login {
+        margin-top: 20px;
+    }
+
+    header {
+        padding: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN PAGE -->
+
+<section id="loginPage" class="login">
+
+    <div class="logo">📅 <span>MeetLect</span></div>
+
+    <p class="subtitle">
+        Lecturer Consultation Appointment System
+    </p>
+
+    <div class="login-title">Log Masuk</div>
+
+    <div class="login-box">
+
+        <form id="loginForm">
+
+            <div class="roles">
+
+                <label>
+                    <input type="radio" name="role"
+                    value="Lecturer">
+                    Pensyarah
+                </label>
+
+                <label>
+                    <input type="radio" name="role"
+                    value="Student" checked>
+                    Pelajar
+                </label>
+
+            </div>
+
+            <label id="idLabel">No. Matrik</label>
+
+            <input id="userID"
+            placeholder="Masukkan No. Matrik"
+            required>
+
+            <label>Kata Laluan</label>
+
+            <input id="password"
+            type="password"
+            placeholder="Masukkan kata laluan"
+            required>
+
+            <p class="hint" id="loginHint">
+                Pelajar: Gunakan No. Matrik dan kata laluan anda.
+            </p>
+
+            <button class="primary">
+                LOG MASUK
+            </button>
+
+        </form>
+
+        <p style="text-align:center">ATAU</p>
+
+        <button class="outline" onclick="registerUser()">
+            Sign Up
+        </button>
+
+    </div>
+
+    <div class="demo">
+        <b>DEMO ACCOUNT</b><br>
+        Student: SAMPLE001 / student123<br>
+        Lecturer: STAFF001 / lecturer123
+    </div>
+
+</section>
+
+
+<!-- MAIN SYSTEM -->
+
+<section id="system" class="hidden">
+
+    <header>
+
+        <h2>📅 MeetLect</h2>
+
+        <div>
+            <span id="welcome"></span>
+            <button class="outline" onclick="logout()">
+                Log Out
+            </button>
+        </div>
+
+    </header>
+
+    <div class="container">
+
+        <nav id="navigation"></nav>
+
+        <main id="content"></main>
+
+    </div>
+
+</section>
+
+
+<script>
+
+/* DATABASE */
+
+const defaultData = {
+
+    users: [
+        {
+            id: "SAMPLE001",
+            password: "student123",
+            name: "Demo Student",
+            role: "Student"
+        },
+        {
+            id: "STAFF001",
+            password: "lecturer123",
+            name: "Dr. Demo Lecturer",
+            role: "Lecturer"
+        }
+    ],
+
+    slots: [],
+
+    appointments: [],
+
+    feedback: []
+
+};
+
+let db = JSON.parse(
+    localStorage.getItem("meetlectDB")
+) || defaultData;
+
+let currentUser = null;
+let currentTab = "";
+
+function save() {
+
+    localStorage.setItem(
+        "meetlectDB",
+        JSON.stringify(db)
+    );
+
+}
+
+function todayPlus(days) {
+
+    let date = new Date();
+
+    date.setDate(date.getDate() + days);
+
+    return date.toISOString().split("T")[0];
+
+}
+
+function makeID(prefix) {
+
+    return prefix + Date.now();
+
+}
+
+
+/* LOGIN */
+
+document.querySelectorAll(
+    'input[name="role"]'
+).forEach(radio => {
+
+    radio.addEventListener("change", function() {
+
+        let role = document.querySelector(
+            'input[name="role"]:checked'
+        ).value;
+
+        document.getElementById("idLabel").innerText =
+            role === "Student" ? "No. Matrik" : "Staff ID";
+
+        document.getElementById("userID").placeholder =
+            role === "Student"
+            ? "Masukkan No. Matrik"
+            : "Masukkan Staff ID";
+
+        document.getElementById("loginHint").innerText =
+            role === "Student"
+            ? "Pelajar: Gunakan No. Matrik dan kata laluan anda."
+            : "Pensyarah: Gunakan Staff ID dan kata laluan anda.";
+
+    });
+
+});
+
+
+document.getElementById("loginForm").onsubmit =
+function(e) {
+
+    e.preventDefault();
+
+    let id = document.getElementById(
+        "userID"
+    ).value.trim().toUpperCase();
+
+    let password = document.getElementById(
+        "password"
+    ).value;
+
+    let role = document.querySelector(
+        'input[name="role"]:checked'
+    ).value;
+
+    let user = db.users.find(u =>
+        u.id.toUpperCase() === id &&
+        u.password === password &&
+        u.role === role
+    );
+
+    if (!user) {
+
+        alert("ID atau kata laluan tidak sah.");
+
+        return;
+
+    }
+
+    currentUser = user;
+
+    document.getElementById(
+        "loginPage"
+    ).classList.add("hidden");
+
+    document.getElementById(
+        "system"
+    ).classList.remove("hidden");
+
+    document.getElementById(
+        "welcome"
+    ).innerText =
+        user.name + " (" + user.role + ")";
+
+    currentTab = "slots";
+
+    render();
+
+};
+
+
+/* REGISTER */
+
+function registerUser() {
+
+    let role = prompt(
+        "Daftar sebagai Student atau Lecturer?"
+    );
+
+    if (!role) return;
+
+    role = role.toLowerCase();
+
+    if (role !== "student" && role !== "lecturer") {
+
+        alert("Pilihan tidak sah.");
+
+        return;
+
+    }
+
+    let finalRole =
+        role === "student" ? "Student" : "Lecturer";
+
+    let id = prompt(
+        finalRole === "Student"
+        ? "Masukkan No. Matrik"
+        : "Masukkan Staff ID"
+    );
+
+    if (!id) return;
+
+    id = id.trim().toUpperCase();
+
+    if (db.users.some(u => u.id === id)) {
+
+        alert("ID telah didaftarkan.");
+
+        return;
+
+    }
+
+    let name = prompt("Masukkan nama penuh");
+
+    if (!name) return;
+
+    let password = prompt("Cipta kata laluan");
+
+    if (!password) return;
+
+    db.users.push({
+        id,
+        name,
+        password,
+        role: finalRole
+    });
+
+    save();
+
+    alert("Pendaftaran berjaya. Sila log masuk.");
+
+}
+
+
+/* LOGOUT */
+
+function logout() {
+
+    currentUser = null;
+
+    document.getElementById(
+        "system"
+    ).classList.add("hidden");
+
+    document.getElementById(
+        "loginPage"
+    ).classList.remove("hidden");
+
+    document.getElementById("loginForm").reset();
+
+}
+
+
+/* NAVIGATION */
+
+function render() {
+
+    let student =
+        currentUser.role === "Student";
+
+    let tabs = student
+        ? [
+            ["slots", "Available Slots"],
+            ["booking", "Appointment Booking"],
+            ["records", "Appointment Records"],
+            ["feedback", "Consultation Feedback"]
+        ]
+        : [
+            ["slots", "Consultation Slot Management"],
+            ["requests", "Appointment Requests"],
+            ["records", "Appointment Records"],
+            ["feedback", "View Feedback"]
+        ];
+
+    document.getElementById(
+        "navigation"
+    ).innerHTML = tabs.map(t => `
+
+        <button
+            class="${currentTab === t[0] ? "active" : ""}"
+            onclick="go('${t[0]}')">
+
+            ${t[1]}
+
+        </button>
+
+    `).join("");
+
+    let content = "";
+
+    if (currentTab === "slots") {
+
+        content = student
+            ? studentSlots()
+            : lecturerSlots();
+
+    }
+
+    if (currentTab === "booking") {
+
+        content = bookingPage();
+
+    }
+
+    if (currentTab === "requests") {
+
+        content = requestPage();
+
+    }
+
+    if (currentTab === "records") {
+
+        content = recordsPage();
+
+    }
+
+    if (currentTab === "feedback") {
+
+        content = student
+            ? studentFeedback()
+            : lecturerFeedback();
+
+    }
+
+    document.getElementById(
+        "content"
+    ).innerHTML = content;
+
+}
+
+function go(tab) {
+
+    currentTab = tab;
+
+    render();
+
+}
+
+
+/* 1. CONSULTATION SLOT MANAGEMENT */
+
+function lecturerSlots() {
+
+    let slots = db.slots.filter(
+        s => s.lecturerID === currentUser.id
+    );
+
+    return `
+
+    <div class="panel">
+
+        <h2>Consultation Slot Management</h2>
+
+        <form onsubmit="createSlot(event)">
+
+            <div class="grid">
+
+                <div>
+                    <label>Appointment Date</label>
+                    <input type="date" id="slotDate"
+                    min="${todayPlus(0)}" required>
+                </div>
+
+                <div>
+                    <label>Start Time</label>
+                    <input type="time" id="startTime" required>
+                </div>
+
+                <div>
+                    <label>End Time</label>
+                    <input type="time" id="endTime" required>
+                </div>
+
+                <div>
+                    <label>Session Category</label>
+                    <select id="category">
+                        <option>Individual</option>
+                        <option>Group</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Service Type</label>
+                    <select id="service">
+                        <option>Face-to-Face</option>
+                        <option>Online</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Location / Meeting Details</label>
+                    <input id="location"
+                    placeholder="Office or meeting details">
+                </div>
+
+            </div>
+
+            <button class="primary">
+                Create Slot
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="panel">
+
+        <h2>My Consultation Slots</h2>
+
+        ${slots.map(s => `
+
+            <div class="card">
+
+                <b>${s.date}</b>
+
+                <p>${s.start} - ${s.end}</p>
+
+                <p>${s.category} | ${s.service}</p>
+
+                <p>${s.location}</p>
+
+                <button class="danger"
+                onclick="deleteSlot('${s.id}')">
+                    Delete Slot
+                </button>
+
+            </div>
+
+        `).join("") || "<div class='empty'>No slots created.</div>"}
+
+    </div>
+
+    `;
+
+}
+
+function createSlot(e) {
+
+    e.preventDefault();
+
+    let date = document.getElementById(
+        "slotDate"
+    ).value;
+
+    let start = document.getElementById(
+        "startTime"
+    ).value;
+
+    let end = document.getElementById(
+        "endTime"
+    ).value;
+
+    if (end <= start) {
+
+        alert("End time must be later than start time.");
+
+        return;
+
+    }
+
+    db.slots.push({
+
+        id: makeID("SL"),
+
+        lecturerID: currentUser.id,
+
+        lecturer: currentUser.name,
+
+        date,
+
+        start,
+
+        end,
+
+        category: document.getElementById(
+            "category"
+        ).value,
+
+        service: document.getElementById(
+            "service"
+        ).value,
+
+        location: document.getElementById(
+            "location"
+        ).value
+
+    });
+
+    save();
+
+    render();
+
+    alert("Consultation slot created successfully.");
+
+}
+
+function deleteSlot(id) {
+
+    let booked = db.appointments.some(a =>
+        a.slotID === id &&
+        ["Pending", "Approved", "Alternative Proposed"].includes(a.status)
+    );
+
+    if (booked) {
+
+        alert("This slot has an active appointment request.");
+
+        return;
+
+    }
+
+    if (!confirm("Delete this slot?")) return;
+
+    db.slots = db.slots.filter(s => s.id !== id);
+
+    save();
+
+    render();
+
+}
+
+
+/* STUDENT AVAILABLE SLOTS */
+
+function studentSlots() {
+
+    let slots = db.slots;
+
+    return `
+
+    <div class="panel">
+
+        <h2>Available Consultation Slots</h2>
+
+        <p>View consultation slots published by lecturers.</p>
+
+        ${slots.map(s => `
+
+            <div class="card">
+
+                <h3>${s.lecturer}</h3>
+
+                <p>${s.date}</p>
+
+                <p>${s.start} - ${s.end}</p>
+
+                <span class="badge">${s.category}</span>
+
+                <span class="badge">${s.service}</span>
+
+                <p>${s.location}</p>
+
+                <button class="primary"
+                onclick="go('booking')">
+                    Book Appointment
+                </button>
+
+            </div>
+
+        `).join("") || "<div class='empty'>No available slots.</div>"}
+
+    </div>
+
+    `;
+
+}
+
+
+/* 2. APPOINTMENT BOOKING */
+
+function bookingPage() {
+
+    let slots = db.slots;
+
+    return `
+
+    <div class="panel">
+
+        <h2>Appointment Booking</h2>
+
+        <form onsubmit="submitAppointment(event)">
+
+            <label>Student Name</label>
+
+            <input value="${currentUser.name}" disabled>
+
+            <label>Consultation Slot</label>
+
+            <select id="bookingSlot" required>
+
+                ${slots.map(s => `
+
+                    <option value="${s.id}">
+
+                        ${s.lecturer} -
+                        ${s.date} -
+                        ${s.start} to ${s.end}
+
+                    </option>
+
+                `).join("")}
+
+            </select>
+
+            <label>Consultation Topic</label>
+
+            <select id="topic">
+
+                <option>Academic</option>
+                <option>Assignment</option>
+                <option>Project</option>
+                <option>Research</option>
+                <option>Career</option>
+                <option>Other</option>
+
+            </select>
+
+            <label>Purpose of Consultation</label>
+
+            <textarea id="purpose"
+            placeholder="Explain your consultation purpose..."
+            required></textarea>
+
+            <button class="primary"
+            ${slots.length ? "" : "disabled"}>
+
+                Submit Appointment Request
+
+            </button>
+
+        </form>
+
+    </div>
+
+    `;
+
+}
+
+function submitAppointment(e) {
+
+    e.preventDefault();
+
+    let slotID = document.getElementById(
+        "bookingSlot"
+    ).value;
+
+    let slot = db.slots.find(s => s.id === slotID);
+
+    if (!slot) {
+
+        alert("Please select an available slot.");
+
+        return;
+
+    }
+
+    let occupied = db.appointments.some(a =>
+        a.slotID === slotID &&
+        ["Pending", "Approved", "Alternative Proposed"].includes(a.status)
+    );
+
+    if (slot.category === "Individual" && occupied) {
+
+        alert("This slot is no longer available.");
+
+        return;
+
+    }
+
+    db.appointments.push({
+
+        id: makeID("AP"),
+
+        slotID,
+
+        studentID: currentUser.id,
+
+        student: currentUser.name,
+
+        lecturerID: slot.lecturerID,
+
+        lecturer: slot.lecturer,
+
+        date: slot.date,
+
+        start: slot.start,
+
+        end: slot.end,
+
+        topic: document.getElementById(
+            "topic"
+        ).value,
+
+        purpose: document.getElementById(
+            "purpose"
+        ).value,
+
+        status: "Pending",
+
+        alternative: null
+
+    });
+
+    save();
+
+    alert("Appointment request submitted successfully.");
+
+    go("records");
+
+}
+
+
+/* 3. APPOINTMENT REQUEST MANAGEMENT */
+
+function requestPage() {
+
+    let requests = db.appointments.filter(
+        a => a.lecturerID === currentUser.id
+    );
+
+    return `
+
+    <div class="panel">
+
+        <h2>Appointment Requests</h2>
+
+        ${requests.map(a => `
+
+            <div class="card">
+
+                <h3>${a.student}</h3>
+
+                <p>${a.date} | ${a.start} - ${a.end}</p>
+
+                <p>Topic: ${a.topic}</p>
+
+                <p>Purpose: ${a.purpose}</p>
+
+                <span class="badge ${a.status.replaceAll(" ","")}">
+                    ${a.status}
+                </span>
+
+                ${a.alternative ? `
+
+                    <p>
+                    Suggested Alternative:
+                    ${a.alternative.date}
+                    ${a.alternative.start} -
+                    ${a.alternative.end}
+                    </p>
+
+                ` : ""}
+
+                <br><br>
+
+                <button class="success"
+                onclick="updateRequest('${a.id}','Approved')">
+                    Approve
+                </button>
+
+                <button class="danger"
+                onclick="updateRequest('${a.id}','Rejected')">
+                    Reject
+                </button>
+
+                <button class="secondary"
+                onclick="suggestAlternative('${a.id}')">
+                    Suggest Alternative Date/Time
+                </button>
+
+            </div>
+
+        `).join("") || "<div class='empty'>No appointment req
